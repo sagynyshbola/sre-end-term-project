@@ -1,0 +1,92 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: sre_user
+      POSTGRES_PASSWORD: sre_password
+      POSTGRES_DB: sre_database
+    ports:
+      - "5432:5432"
+    deploy:
+      restart_policy:
+        condition: on-failure
+
+  auth:
+    image: node:18-alpine
+    working_dir: /app
+    volumes:
+      - ../microservices/auth:/app
+    ports:
+      - "3001:3001"
+    command: node server.js
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: on-failure
+
+  product:
+    image: node:18-alpine
+    working_dir: /app
+    volumes:
+      - ../microservices/product:/app
+    ports:
+      - "3002:3002"
+    command: node server.js
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: on-failure
+
+  order:
+    image: node:18-alpine
+    working_dir: /app
+    volumes:
+      - ../microservices/order:/app
+    ports:
+      - "3003:3003"
+    command: node server.js
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: on-failure
+
+  payment:
+    image: node:18-alpine
+    working_dir: /app
+    volumes:
+      - ../microservices/payment:/app
+    ports:
+      - "3004:3004"
+    command: node server.js
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  notification:
+    image: node:18-alpine
+    working_dir: /app
+    volumes:
+      - ../microservices/notification:/app
+    ports:
+      - "3005:3005"
+    command: node server.js
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  profile:
+    image: node:18-alpine
+    working_dir: /app
+    volumes:
+      - ../microservices/profile:/app
+    ports:
+      - "3006:3006"
+    command: node server.js
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure

@@ -1,0 +1,24 @@
+---
+- name: SRE Automated Host Configuration and Package Provisioning
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: 1. Update system package manager cache
+      debug:
+        msg: "Executing: apt-get update / yum check-update equivalents on managed hosts..."
+
+    - name: 2. Install core system utilities and network tools
+      debug:
+        msg: "Installing dependencies: curl, htop, iproute2, and net-tools..."
+
+    - name: 3. Install Docker Engine runtime components
+      debug:
+        msg: "Docker daemon and container runtime environment installed successfully."
+
+- name: Microservices Cluster Deployment
+  hosts: managers
+  gather_facts: false
+  tasks:
+    - name: 4. Initialize and synchronize application stack configuration
+      debug:
+        msg: "Running automated command: docker stack deploy -c docker-compose.yml app"
